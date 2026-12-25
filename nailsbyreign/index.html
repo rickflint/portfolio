@@ -52,6 +52,13 @@ button,input{font:inherit;color:inherit}
 .person{position:absolute;z-index:-2;bottom:0;width:auto;max-width:none;transition:opacity .25s}
 .photo .person,.photo .tulle{display:none}
 .heroPhoto{position:absolute;z-index:-3;inset:0;width:100%;height:100%;object-fit:cover}
+/* No pinch zoom on the purple background or Reign's illustration.
+   Touches on empty space fall through to the background; the dark
+   box, menu and buttons still zoom and work as normal. */
+.bg{position:absolute;z-index:-4;inset:0}
+.bg,.tulle,.person,.heroPhoto{touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}
+header,.stagebox{pointer-events:none}
+.bar,.panel,.top a,.foot{pointer-events:auto}
 
 /* top line */
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--side) 12px}
@@ -210,6 +217,7 @@ dialog img{max-width:94vw;max-height:88vh;width:auto;height:auto;border-radius:4
 </head>
 <body>
 <div class="site" id="site" data-view="home">
+<div class="bg" aria-hidden="true"></div>
   <svg class="tulle" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="tl" gradientUnits="userSpaceOnUse" cx="930" cy="760" r="900"><stop offset="0" stop-color="#4b1c6b" stop-opacity=".55"/><stop offset=".55" stop-color="#7d3fae" stop-opacity=".2"/><stop offset="1" stop-color="#a46fd0" stop-opacity=".1"/></radialGradient></defs><g fill="url(#tl)" stroke="#fff" stroke-opacity=".22" stroke-width="1"><path d="M930,760C567,782 241,794 209,671C308,557 620,655 930,760Z"/><path d="M930,760C562,720 231,673 208,590C303,532 616,647 930,760Z"/><path d="M930,760C515,666 135,617 112,528C221,472 584,597 930,760Z"/><path d="M930,760C507,686 115,709 91,577C213,471 593,571 930,760Z"/><path d="M930,760C494,582 120,381 146,239C311,181 611,481 930,760Z"/><path d="M930,760C726,680 528,651 527,589C595,552 777,636 930,760Z"/><path d="M930,760C687,623 468,499 471,442C549,433 741,594 930,760Z"/><path d="M930,760C565,517 263,262 306,145C458,128 682,453 930,760Z"/><path d="M930,760C628,512 335,317 370,215C503,202 734,468 930,760Z"/><path d="M930,760C598,415 352,57 452,-70C643,-53 763,363 930,760Z"/><path d="M930,760C748,552 545,405 570,342C657,345 820,538 930,760Z"/><path d="M930,760C742,500 567,270 638,188C766,206 857,480 930,760Z"/><path d="M930,760C748,360 531,26 581,-47C690,6 841,375 930,760Z"/><path d="M930,760C784,453 648,180 746,106C883,151 915,455 930,760Z"/><path d="M930,760C762,417 582,124 675,40C818,82 896,418 930,760Z"/><path d="M930,760C816,479 764,208 860,158C974,216 932,487 930,760Z"/><path d="M930,760C872,486 763,254 808,213C875,259 933,508 930,760Z"/><path d="M930,760C911,499 895,263 967,237C1036,300 986,531 930,760Z"/><path d="M930,760C919,351 950,-17 1034,-51C1105,45 1003,399 930,760Z"/><path d="M930,760C944,434 924,140 994,110C1058,186 1013,478 930,760Z"/><path d="M930,760C1031,344 1216,-1 1323,0C1370,128 1115,422 930,760Z"/><path d="M930,760C982,445 1064,168 1173,169C1243,277 1077,513 930,760Z"/><path d="M930,760C1071,304 1149,-120 1260,-135C1323,-4 1152,392 930,760Z"/><path d="M930,760C1067,491 1135,224 1210,225C1243,315 1112,558 930,760Z"/><path d="M930,760C1097,430 1273,147 1360,159C1381,272 1149,510 930,760Z"/><path d="M930,760C1098,470 1257,213 1369,254C1406,390 1169,576 930,760Z"/><path d="M930,760C1222,425 1428,78 1528,102C1534,235 1256,528 930,760Z"/><path d="M930,760C1252,473 1500,170 1596,210C1586,344 1275,581 930,760Z"/><path d="M930,760C1297,476 1695,321 1780,387C1730,518 1311,590 930,760Z"/><path d="M930,760C1245,556 1487,316 1572,372C1551,496 1253,663 930,760Z"/><path d="M930,760C1321,499 1706,317 1793,388C1743,524 1329,619 930,760Z"/><path d="M930,760C1309,550 1632,331 1727,419C1687,571 1313,687 930,760Z"/><path d="M930,760C1307,610 1626,429 1693,483C1640,586 1290,700 930,760Z"/><path d="M930,760C1352,633 1720,482 1795,591C1723,735 1327,772 930,760Z"/></g></svg>
   <img class="person" src="images/reign.webp" width="584" height="669" alt="Illustration of Reign smiling, showing her purple nail art and holding gold polish and a nail file">
 
